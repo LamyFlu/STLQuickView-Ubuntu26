@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=STL Quick View
+GenericName=3D Model Viewer
+GenericName[zh_TW]=3D 模型檢視器
+Comment=View STL, 3MF, OBJ and PLY models
+Comment[zh_TW]=快速檢視 STL、3MF、OBJ 與 PLY 模型
+Exec=stlquickview %F
+Icon=io.github.lamyflu.StlQuickView
+Terminal=false
+Categories=Graphics;3DGraphics;Viewer;
+MimeType=model/stl;application/sla;model/x.stl-binary;model/x.stl-ascii;model/3mf;model/obj;model/x-ply;
+Keywords=3D;STL;3MF;OBJ;PLY;print;model;
+StartupNotify=true

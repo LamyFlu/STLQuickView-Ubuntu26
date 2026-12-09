@@ -1,0 +1,2 @@
+#pragma once
+#define STLQV_VERSION_LABEL "@STLQV_VERSION_LABEL@"

@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=stlquickview-thumbnailer
+Exec=stlquickview-thumbnailer -s %s %i %o
+MimeType=model/stl;application/sla;model/x.stl-binary;model/x.stl-ascii;model/3mf;model/obj;model/x-ply;

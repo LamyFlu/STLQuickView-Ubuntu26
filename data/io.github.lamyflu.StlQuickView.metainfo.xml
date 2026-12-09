@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.lamyflu.StlQuickView</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>STL Quick View</name>
+  <summary>Fast viewer and thumbnails for 3D printing models</summary>
+  <description>
+    <p>Opens STL, 3MF, OBJ and PLY models in a GPU-accelerated view and adds thumbnails for them in the file manager.</p>
+  </description>
+  <launchable type="desktop-id">io.github.lamyflu.StlQuickView.desktop</launchable>
+  <url type="homepage">https://github.com/LamyFlu</url>
+  <developer id="io.github.lamyflu"><name>LamyFlu</name></developer>
+  <content_rating type="oars-1.1"/>
+</component>
