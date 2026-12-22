@@ -1,42 +1,49 @@
 # STL Quick View for Ubuntu
 
-STL Quick View 的 Ubuntu 26.04 版本。以 GTK 4 與 libadwaita 撰寫，原生支援 Wayland，並為 GNOME 檔案管理員提供模型縮圖。
+[English](#english)
 
-Ubuntu 26.04 port of STL Quick View, built with GTK 4 and libadwaita. Runs natively on Wayland and adds model thumbnails to GNOME Files.
+輕巧、開啟快速的 3D 模型檢視器，支援 STL、3MF、OBJ 和 PLY。這是 [STL Quick View](https://github.com/LamyFlu/STLQuickView) 的 Ubuntu 版本，版本號與 Windows 版一致。
 
-## 功能 / Features
+適用於 Ubuntu 26.04 以上，原生支援 Wayland，介面提供繁體中文與英文。
 
-- 開啟 STL、3MF、OBJ、PLY；支援 3MF、OBJ、PLY 與彩色 STL 的顏色
-- OpenGL 3.3 硬體加速，無 GPU 時改用軟體繪製
-- 視角方塊、座標軸、格線、透視與正交切換
-- 深色、淺色、自動與自訂背景主題
-- 繁體中文與英文介面
-- 檔案管理員縮圖：3MF 使用切片軟體內嵌的預覽圖，其他格式即時繪製
+![STL Quick View 深色主題](docs/images/viewer-dark.png)
 
-## 建置 / Build
+## 主要功能
 
-```sh
-sudo apt install build-essential cmake pkg-config python3 libgtk-4-dev libadwaita-1-dev libepoxy-dev libgdk-pixbuf-2.0-dev
-cmake -S . -B build
-cmake --build build -j
-./build/stlquickview model.stl
-```
+- **快速檢視模型**：拖入檔案或按 `Ctrl+O` 開啟。多物件的檔案可在左側清單逐一查看，底部會顯示尺寸與三角面數。
+- **模型顏色**：支援 3MF、STL、OBJ、PLY 內含的顏色，按下「載入顏色」時才讀取，也可在設定中指定自動載入的格式。
+- **介面主題**：自動（跟隨系統）、深色、淺色與自訂背景，切換時不會改變模型顏色。
+- **檔案管理員縮圖**：在 GNOME「檔案」中直接顯示模型縮圖，3MF 會優先使用切片軟體存入的圖片。
 
-## 安裝 / Install
+![STL Quick View 淺色主題](docs/images/viewer-light.png)
 
-```sh
-cmake --build build --target package
-sudo apt install ./build/stlquickview_*.deb
-```
+## 操作方式
 
-安裝後請登出再登入，或執行 `nautilus -q`，讓縮圖生效。已產生過的縮圖快取位於 `~/.cache/thumbnails`。
+| 操作 | 方式 |
+| --- | --- |
+| 旋轉 | 按住左鍵拖曳 |
+| 平移 | 按住右鍵或中鍵拖曳 |
+| 縮放 | 滾輪 |
+| 切換視角 | 點右上角的視角立方體 |
+| 重設視角 | `Home` 或在模型上按兩下 |
+| 座標軸／格線／透視 | `A`／`G`／`P` |
 
-Log out and back in, or run `nautilus -q`, for thumbnails to take effect.
+## 取得方式
 
-## 設定 / Settings
+本專案只提供原始碼，不提供編譯完成的安裝檔。程式使用 GTK 4、libadwaita 與 OpenGL，以 CMake 建置。
 
-設定儲存於 `~/.config/stlquickview/settings.ini`。環境變數 `STLQV_LANGUAGE=en` 或 `zh` 可暫時指定介面語言。
+## English
 
-## 授權 / License
+STL Quick View for Ubuntu is a lightweight, fast viewer for STL, 3MF, OBJ and PLY models. It is the Ubuntu version of [STL Quick View](https://github.com/LamyFlu/STLQuickView) and shares its version number.
 
-MIT。第三方元件請參閱 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+It runs natively on Wayland on Ubuntu 26.04 or later, in English and Traditional Chinese, and adds model thumbnails to GNOME Files.
+
+- Drag a file into the window or press `Ctrl+O`. Left-drag to rotate, right- or middle-drag to pan, and scroll to zoom.
+- Click **Load colors** to show colors stored in the file.
+- Themes: Automatic (follow the system), Dark, Light and Custom.
+
+This project is source only; no prebuilt packages are provided. It uses GTK 4, libadwaita and OpenGL, and builds with CMake.
+
+## 授權
+
+本專案採用 [MIT 授權](LICENSE)，第三方元件的授權見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

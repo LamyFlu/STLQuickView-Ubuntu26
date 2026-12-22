@@ -12,7 +12,7 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 include(GNUInstallDirs)
 
-# "1.0.0-beta" -> "1.0.0 Beta"
+# "2.0.0" stays as is; "2.1.0-beta" -> "2.1.0 Beta"
 string(REPLACE "-" ";" _parts "${STLQV_VERSION_FULL}")
 list(LENGTH _parts _count)
 set(STLQV_VERSION_LABEL "${STLQV_VERSION}")
@@ -73,7 +73,7 @@ set(CPACK_PACKAGE_NAME stlquickview)
 set(CPACK_PACKAGE_VERSION "${STLQV_VERSION_FULL}")
 string(REPLACE "-" "~" CPACK_DEBIAN_PACKAGE_VERSION "${STLQV_VERSION_FULL}")
 set(CPACK_PACKAGE_VENDOR "LamyFlu")
-set(CPACK_PACKAGE_CONTACT "LamyFlu <https://github.com/LamyFlu>")
+set(CPACK_PACKAGE_CONTACT "LamyFlu <https://github.com/LamyFlu/STLQuickView-Ubuntu26>")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Fast viewer and thumbnails for STL, 3MF, OBJ and PLY models")
 set(CPACK_DEBIAN_PACKAGE_SECTION graphics)
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
