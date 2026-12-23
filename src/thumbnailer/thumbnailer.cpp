@@ -27,6 +27,9 @@ namespace {
 constexpr uint64_t MaxFileBytes = 64ull * 1024 * 1024;
 constexpr uint64_t ThumbnailUnpacked = 256ull * 1024 * 1024;
 constexpr int MaxRenderSide = 512, MaxPictureSide = 1024, Supersample = 2;
+// Pixels one picture may visit before Render stops: well above what layered models with large flat
+// faces need, because stopping early leaves the picture unfinished.
+constexpr uint64_t PixelBudget = 96'000'000;
 constexpr stl::View Overview{0.65, 0.62};
 
 class FileSource : public model::ByteSource {
@@ -117,7 +120,7 @@ bool SaveRender(const stl::Mesh& mesh, int size, const char* output) {
     const int side = std::clamp(size, 16, MaxRenderSide);
     const auto view = stl::FitView(mesh, Overview, 0.94);
     const auto frame = stl::Downsample(stl::Render(mesh, side * Supersample, side * Supersample, view, stl::MaxFaces,
-                                                   24'000'000, stl::Palette{}, true),
+                                                   PixelBudget, stl::Palette{}, true),
                                        Supersample);
     // Premultiplied 0xAARRGGBB to straight RGBA.
     GdkPixbuf* pixbuf = gdk_pixbuf_new(GDK_COLORSPACE_RGB, TRUE, 8, frame.width, frame.height);

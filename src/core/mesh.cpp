@@ -266,7 +266,6 @@ Frame Render(const Mesh& mesh, int width, int height, const View& view,
         const int right = std::min(width - 1, int(std::ceil(std::max({a.x, b.x, c.x}))));
         const int bottom = std::min(height - 1, int(std::ceil(std::max({a.y, b.y, c.y}))));
         if (left > right || top > bottom) continue;
-        const uint64_t work = uint64_t(right - left + 1) * (bottom - top + 1);
         // Lambert from the key light in eye space, two-sided.
         const auto normal = Cross(Subtract(eb, ea), Subtract(ec, ea));
         const double magnitude = std::sqrt(double(normal.x) * normal.x + double(normal.y) * normal.y +
@@ -285,8 +284,28 @@ Frame Render(const Mesh& mesh, int width, int height, const View& view,
             return opaque | (uint32_t(r * light) << 16) | (uint32_t(g * light) << 8) | uint32_t(b * light);
         };
         const uint32_t flat = lit(GetRValue(colors[0]), GetGValue(colors[0]), GetBValue(colors[0]));
+        // Only the pixels between the triangle's edges are visited on each row, and only those count
+        // against the budget. Flat faces are often split into long, thin triangles that cross the
+        // whole model: their bounding boxes would use up the budget and leave the picture unfinished.
+        const float highest = std::min({a.y, b.y, c.y}), lowest = std::max({a.y, b.y, c.y});
+        uint64_t work = 0;
         for (int y = top; y <= bottom; ++y) {
-            for (int x = left; x <= right; ++x) {
+            const float row = std::clamp(y + 0.5f, highest, lowest);
+            float from = std::numeric_limits<float>::infinity(), to = -from;
+            const auto cross = [&](const Point& p, const Point& q) {
+                if (row < std::min(p.y, q.y) || row > std::max(p.y, q.y)) return;
+                const float x = p.y == q.y ? p.x : p.x + (q.x - p.x) * ((row - p.y) / (q.y - p.y));
+                from = std::min(from, x);
+                to = std::max(to, x);
+            };
+            cross(a, b);
+            cross(b, c);
+            cross(c, a);
+            // One pixel of margin for rounding; the test below decides each pixel.
+            const int rowLeft = int(std::max(float(left), std::floor(from) - 1));
+            const int rowRight = int(std::min(float(right), std::ceil(to) + 1));
+            work += uint64_t(std::max(0, rowRight - rowLeft + 1)) + 1;
+            for (int x = rowLeft; x <= rowRight; ++x) {
                 const float u = Edge(b, c, x + 0.5f, y + 0.5f) / area;
                 const float v = Edge(c, a, x + 0.5f, y + 0.5f) / area;
                 const float w = 1 - u - v;
